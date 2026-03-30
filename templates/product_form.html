@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="action-page">
+    <div class="action-card product-form-card">
+        {% if mode == "edit" %}
+            <h1>Редактирование товара</h1>
+            <p>Измените данные товара. ID доступен только для чтения.</p>
+        {% else %}
+            <h1>Добавление товара</h1>
+            <p>Заполните данные нового товара. ID будет присвоен автоматически.</p>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" class="product-form">
+            {% if mode == "edit" %}
+                <div class="field field-inline">
+                    <label for="product-id">ID товара</label>
+                    <input id="product-id" type="text" value="{{ product.Id }}" readonly>
+                </div>
+            {% endif %}
+
+            <div class="product-form-layout">
+                <div class="image-column">
+                    <div class="image-preview-wrap">
+                        <img
+                            src="{{ url_for('static', filename=product.ImagePath if product.ImagePath else 'Assets/picture.png') }}"
+                            alt="Фото товара"
+                            class="image-preview"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="image">Фото товара</label>
+                        <input id="image" type="file" name="image" accept="image/*">
+                        <div class="field-hint">Изображение будет автоматически сохранено в папку приложения и приведено к размеру 300×200 px.</div>
+                    </div>
+                </div>
+
+                <div class="fields-column">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="name">Наименование товара</label>
+                            <input id="name" type="text" name="name" value="{{ product.Name }}" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="category_id">Категория товара</label>
+                            <select id="category_id" name="category_id" required>
+                                {% for cat in lookups.categories %}
+                                    <option value="{{ cat.Id }}" {% if product.CategoryId == cat.Id %}selected{% endif %}>
+                                        {{ cat.Name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="field field-full">
+                            <label for="description">Описание товара</label>
+                            <textarea id="description" name="description" rows="5" required>{{ product.Description }}</textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="manufacturer_id">Производитель</label>
+                            <select id="manufacturer_id" name="manufacturer_id" required>
+                                {% for manu in lookups.manufacturers %}
+                                    <option value="{{ manu.Id }}" {% if product.ManufacturerId == manu.Id %}selected{% endif %}>
+                                        {{ manu.Name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="supplier_id">Поставщик</label>
+                            <select id="supplier_id" name="supplier_id" required>
+                                {% for sup in lookups.suppliers %}
+                                    <option value="{{ sup.Id }}" {% if product.SupplierId == sup.Id %}selected{% endif %}>
+                                        {{ sup.Name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="price">Цена</label>
+                            <input id="price" type="number" name="price" step="0.01" min="0" value="{{ '%.2f'|format(product.Price) }}" required>
+                            <div class="field-hint">Цена может содержать сотые части и не может быть отрицательной.</div>
+                        </div>
+
+                        <div class="field">
+                            <label for="unit_id">Единица измерения</label>
+                            <select id="unit_id" name="unit_id" required>
+                                {% for unit in lookups.units %}
+                                    <option value="{{ unit.Id }}" {% if product.UnitId == unit.Id %}selected{% endif %}>
+                                        {{ unit.Name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="quantity_in_stock">Количество на складе</label>
+                            <input id="quantity_in_stock" type="number" name="quantity_in_stock" min="0" step="1" value="{{ product.QuantityInStock }}" required>
+                            <div class="field-hint">Минимальное значение — 0.</div>
+                        </div>
+
+                        <div class="field">
+                            <label for="discount_percent">Действующая скидка, %</label>
+                            <input id="discount_percent" type="number" name="discount_percent" min="0" max="100" step="1" value="{{ product.DiscountPercent }}" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-links">
+                <button class="btn btn-primary" type="submit">Сохранить</button>
+                <a class="btn btn-secondary" href="{{ url_for('cancel_product_form') }}">Назад</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

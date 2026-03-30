@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="action-page">
+    <div class="action-card">
+        <h1>{{ role_name }}</h1>
+        <p>{{ message }}</p>
+
+        <div class="action-links">
+            <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Назад к каталогу</a>
+            <a class="btn btn-secondary" href="{{ url_for('logout') }}">Выйти</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

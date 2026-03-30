@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} — Учет товаров</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="logo-wrap" aria-hidden="true">
+                <div class="logo-mark">Т</div>
+            </div>
+            <div class="brand">
+                <div class="brand-title">Учет товаров</div>
+                <div class="brand-subtitle">Актуальные остатки, скидки и цены из базы данных</div>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            {% if user %}
+                <div class="user-name">{{ user.display_name }}</div>
+                <div class="user-role">{{ user.role_name }}</div>
+                <a class="btn btn-logout" href="{{ url_for('logout') }}">Выход</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="page">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% set flash_titles = {'success': 'Успешно', 'warning': 'Предупреждение', 'danger': 'Ошибка', 'info': 'Информация'} %}
+                {% set flash_icons = {'success': '✅', 'warning': '⚠️', 'danger': '⛔', 'info': 'ℹ️'} %}
+                <div class="flash-wrap">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">
+                            <div class="flash-icon">{{ flash_icons.get(category, 'ℹ️') }}</div>
+                            <div class="flash-body">
+                                <div class="flash-title">{{ flash_titles.get(category, 'Информация') }}</div>
+                                <div class="flash-text">{{ message }}</div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

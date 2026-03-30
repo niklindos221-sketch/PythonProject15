@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="action-page">
+    <div class="action-card error-card">
+        <div class="error-icon">{{ error_icon }}</div>
+        <h1>{{ error_title }}</h1>
+        <p>{{ error_text }}</p>
+
+        <div class="action-links">
+            <a class="btn btn-primary" href="{{ back_url }}">Назад</a>
+            {% if user %}
+                <a class="btn btn-secondary" href="{{ url_for('logout') }}">Выйти</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

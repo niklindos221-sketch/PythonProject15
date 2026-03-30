@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-card">
+        <h1>Вход в систему</h1>
+        <p>Введите логин и пароль, либо перейдите в гостевой режим.</p>
+
+        <form method="post" class="auth-form">
+            <label for="login">Логин</label>
+            <input id="login" type="text" name="login" autocomplete="username" placeholder="Например: admin">
+
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password" autocomplete="current-password" placeholder="Пароль">
+
+            <div class="auth-actions">
+                <button class="btn btn-primary" type="submit">Войти</button>
+                <button class="btn btn-secondary" name="guest_login" value="1" type="submit">
+                    Войти как гость
+                </button>
+            </div>
+        </form>
+
+        <div class="demo-box">
+            <strong>Тестовые учётные записи:</strong><br>
+            client / 1234 — клиент<br>
+            manager / 1234 — менеджер<br>
+            admin / 1234 — администратор
+        </div>
+    </div>
+</section>
+{% endblock %}
